@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: rgba(255, 255, 255, 0.72);
+  --color-surface-hover: rgba(255, 255, 255, 0.88);
+  --color-border-subtle: rgba(0, 0, 0, 0.06);
+  --color-border-focus: rgba(130, 110, 220, 0.4);
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #5a5a72;
+  --color-text-tertiary: #8e8ea8;
+  --color-accent-start: #a78bfa;
+  --color-accent-end: #f0abfc;
+  --color-accent-text: #7c3aed;
+  --color-danger-bg: rgba(255, 100, 100, 0.08);
+  --color-danger-text: #e54b4b;
+  --color-danger-border: rgba(229, 75, 75, 0.25);
+  --font-sans:
+    "Proxima Nova", "Montserrat", "Plus Jakarta Sans", system-ui, -apple-system,
+    sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* ── Dreamy background orbs ── */
+body {
+  margin: 0;
+  background: #faf8f5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 182, 148, 0.45),
+    transparent 70%
+  );
+  top: -200px;
+  right: -150px;
+  opacity: 0.7;
+  animation: orb-drift-1 20s ease-in-out infinite;
+}
+
+body::after {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(180, 160, 255, 0.4),
+    transparent 70%
+  );
+  bottom: -180px;
+  left: -120px;
+  opacity: 0.6;
+  animation: orb-drift-2 25s ease-in-out infinite;
+}
+
+@keyframes orb-drift-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-40px, 30px) scale(1.08);
+  }
+  66% {
+    transform: translate(20px, -20px) scale(0.95);
+  }
+}
+
+@keyframes orb-drift-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -25px) scale(1.05);
+  }
+  66% {
+    transform: translate(-25px, 20px) scale(0.92);
+  }
+}
+
+/* ── Glass card utility ── */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.glass-hover:hover {
+  border-color: rgba(167, 139, 250, 0.15);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(167, 139, 250, 0.06);
+}
+
+/* ── Button extras ── */
+.btn-glass {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #a78bfa, #f0abfc);
+  box-shadow:
+    0 2px 8px rgba(167, 139, 250, 0.3),
+    0 0 0 0 rgba(240, 171, 252, 0.4);
+}
+.btn-gradient:hover {
+  box-shadow:
+    0 4px 16px rgba(167, 139, 250, 0.4),
+    0 0 0 4px rgba(240, 171, 252, 0.15),
+    0 0 40px rgba(167, 139, 250, 0.12);
+}
+
+/* ── Toggle switch ── */
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.1);
+  transition: background 0.25s ease;
+  cursor: pointer;
+}
+.toggle-switch.on {
+  background: #a78bfa;
+}
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.toggle-switch.on .toggle-knob {
+  transform: translateX(20px);
+}
+
+/* ── Instance badge ── */
+.instance-dot {
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* ── Lock banner ── */
+.lock-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+}
+@keyframes banner-slide-in {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.lock-banner-dot {
+  animation: lock-dot-pulse 1.2s ease-in-out infinite;
+}
+@keyframes lock-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.7;
+  }
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  animation:
+    toast-in 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    toast-out 0.3s 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes toast-in {
+  from {
+    transform: translateX(-50%) translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes toast-out {
+  from {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-50%) translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* ── Chat extras ── */
+.gradient-text {
+  background: linear-gradient(135deg, #a78bfa, #f0abfc, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.chat-typing-dot {
+  animation: typing-bounce 1.2s ease-in-out infinite;
+}
+.chat-typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.chat-typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+/* ── Chat markdown ── */
+.chat-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.chat-markdown th,
+.chat-markdown td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 6px 10px;
+  text-align: left;
+}
+.chat-markdown th {
+  background: rgba(0, 0, 0, 0.04);
+  font-weight: 600;
+}
+.chat-markdown code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+.chat-markdown pre {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+.chat-markdown pre code {
+  padding: 0;
+  background: none;
+}
+.chat-markdown ul, .chat-markdown ol {
+  padding-left: 20px;
+  margin: 4px 0;
+}
+.chat-markdown p {
+  margin: 4px 0;
+}
+.chat-markdown h1, .chat-markdown h2, .chat-markdown h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 8px 0 4px;
+  color: var(--text-primary);
+}
+
+/* ── Spinner ── */
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
